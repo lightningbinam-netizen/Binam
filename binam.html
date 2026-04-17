@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binam Shrestha — Student & Creator</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#07070d',
+              50: '#0e0e18',
+              100: '#14141f',
+              200: '#1a1a27',
+              300: '#222230',
+            },
+            accent: {
+              DEFAULT: '#6366f1',
+              light: '#818cf8',
+              dark: '#4f46e5',
+              muted: 'rgba(99, 102, 241, 0.15)',
+            },
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    ::selection {
+      background: rgba(99, 102, 241, 0.35);
+      color: #e0e7ff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07070d;
+      color: #94a3b8;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-accent {
+      box-shadow:
+        0 0 40px rgba(99, 102, 241, 0.08),
+        0 0 80px rgba(99, 102, 241, 0.04);
+    }
+
+    .glow-accent-strong {
+      box-shadow:
+        0 0 30px rgba(99, 102, 241, 0.12),
+        0 0 60px rgba(99, 102, 241, 0.06),
+        0 0 120px rgba(99, 102, 241, 0.03);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 40px rgba(99, 102, 241, 0.4), 0 0 80px rgba(99, 102, 241, 0.15);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(99, 102, 241, 0.08);
+      top: -100px;
+      right: -150px;
+      animation: float-1 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(99, 102, 241, 0.05);
+      bottom: 20%;
+      left: -100px;
+      animation: float-2 25s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(139, 92, 246, 0.06);
+      top: 50%;
+      right: 10%;
+      animation: float-3 18s ease-in-out infinite;
+    }
+
+    @keyframes float-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-40px, 30px) scale(1.05); }
+      66% { transform: translate(20px, -20px) scale(0.95); }
+    }
+
+    @keyframes float-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.08); }
+    }
+
+    @keyframes float-3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-25px, 25px); }
+    }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .project-card {
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  border-color 0.3s ease,
+                  box-shadow 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow:
+        0 0 30px rgba(99, 102, 241, 0.1),
+        0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #818cf8);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #818cf8, #a5b4fc);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.4), 0 0 60px rgba(99, 102, 241, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      background: rgba(99, 102, 241, 0.06);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+    }
+
+    .skill-card {
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #6366f1;
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #e2e8f0;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .tag {
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      color: #818cf8;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.4));
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: #6366f1;
+      margin-right: 12px;
+      vertical-align: middle;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #07070d; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.2);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.4); }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .noise::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+
+<body class="noise grid-pattern">
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+      <div class="glass-strong rounded-2xl px-6 py-3 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-light flex items-center justify-center">
+            <span class="text-white font-bold text-sm">BS</span>
+          </div>
+          <span class="text-slate-200 font-semibold text-sm tracking-tight hidden sm:block">Binam<span class="text-accent-light">.</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm text-slate-400 font-medium">Home</a>
+          <a href="#projects" class="nav-link text-sm text-slate-400 font-medium">Projects</a>
+          <a href="#toolkit" class="nav-link text-sm text-slate-400 font-medium">Skillset</a>
+          <a href="#connect" class="nav-link text-sm text-slate-400 font-medium">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#connect" class="hidden sm:inline-flex btn-primary px-4 py-2 rounded-lg text-xs font-semibold text-white">
+            <span>Let's Talk</span>
+          </a>
+          <button id="menuToggle" class="md:hidden w-9 h-9 rounded-lg glass flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors" aria-label="Toggle menu">
+            <iconify-icon icon="lucide:menu" width="18" id="menuIcon"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-obsidian/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+    <a href="#home" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-accent-light transition-colors">Home</a>
+    <a href="#projects" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-accent-light transition-colors">Projects</a>
+    <a href="#toolkit" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-accent-light transition-colors">Skillset</a>
+    <a href="#connect" class="mobile-link text-2xl font-semibold text-slate-300 hover:text-accent-light transition-colors">Contact</a>
+    <a href="#connect" class="btn-primary px-8 py-3 rounded-xl text-sm font-semibold text-white mt-4">
+      <span>Let's Talk</span>
+    </a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-24">
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <div class="fade-up inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span class="text-xs text-slate-400 font-medium">Available for collaboration</span>
+      </div>
+
+      <h1 class="fade-up text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.95] mb-6">
+        <span class="text-slate-100">Hi, I'm</span><br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-light via-accent to-purple-400 glow-text">Binam.</span>
+      </h1>
+
+      <p class="fade-up text-base sm:text-lg md:text-xl text-slate-400 font-light leading-relaxed max-w-xl mx-auto mb-10">
+        17-year-old Student, Tech Enthusiast, and&nbsp;Creative&nbsp;Problem&nbsp;Solver.
+      </p>
+
+      <div class="fade-up flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#projects" class="btn-primary px-7 py-3.5 rounded-xl text-sm font-semibold text-white w-full sm:w-auto">
+          <span class="flex items-center justify-center gap-2">
+            View My Work
+            <iconify-icon icon="lucide:arrow-down-right" width="16"></iconify-icon>
+          </span>
+        </a>
+        <a href="#connect" class="btn-secondary px-7 py-3.5 rounded-xl text-sm font-medium text-slate-300 w-full sm:w-auto flex items-center justify-center gap-2">
+          Let's Connect
+          <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+        </a>
+      </div>
+
+      <div class="fade-up mt-16 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-medium">Scroll</span>
+        <div class="w-px h-8 bg-gradient-to-b from-slate-500 to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="relative py-24 sm:py-32 px-6">
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="fade-up mb-4">
+        <span class="section-label text-xs uppercase tracking-[0.15em] text-accent-light font-semibold">About</span>
+      </div>
+
+      <div class="fade-up glass-strong rounded-3xl p-8 sm:p-12 glow-accent">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight mb-8">
+          The Vibe<span class="text-accent-light">.</span>
+        </h2>
+
+        <div class="space-y-5 text-base sm:text-lg text-slate-400 leading-relaxed font-light">
+          <p>
+            I'm a 17-year-old student who sits at the crossroads of <span class="text-slate-200 font-normal">technical logic</span> and <span class="text-slate-200 font-normal">creative storytelling</span>. While most people see these as opposites, I see them as two sides of the same coin — structure gives creativity direction, and creativity gives structure meaning.
+          </p>
+          <p>
+            My curiosity lives at the intersection of <span class="text-accent-light font-normal">digital art</span> and <span class="text-accent-light font-normal">game mechanics</span>. Whether it's breaking down how a Minecraft redstone circuit mirrors real-world engineering, or designing characters with backstories rooted in visual symmetry — I thrive in that in-between space where pixels meet purpose.
+          </p>
+          <p>
+            I believe the best creations don't just look good — they <span class="text-slate-200 font-normal">feel intentional</span>. Every detail, from the spacing in a layout to the logic behind a system, should whisper: <em class="text-slate-300 not-italic font-normal">"Someone cared about this."</em>
+          </p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-white/5 grid grid-cols-3 gap-4">
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-slate-100">17</div>
+            <div class="text-xs text-slate-500 mt-1 font-medium">Years Old</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-slate-100">3+</div>
+            <div class="text-xs text-slate-500 mt-1 font-medium">Active Projects</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-slate-100">∞</div>
+            <div class="text-xs text-slate-500 mt-1 font-medium">Curiosity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="relative py-24 sm:py-32 px-6">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="fade-up mb-16 text-center">
+        <span class="section-label text-xs uppercase tracking-[0.15em] text-accent-light font-semibold inline-flex items-center">Portfolio</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight mt-4">
+          Featured Work<span class="text-accent-light">.</span>
+        </h2>
+        <p class="text-slate-500 mt-4 max-w-md mx-auto text-sm sm:text-base font-light">A selection of projects that reflect my range — from visual design to technical exploration.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="fade-up project-card glass-strong rounded-2xl overflow-hidden glow-accent group cursor-pointer">
+          <div class="relative aspect-[16/10] overflow-hidden bg-obsidian-200">
+            <img src="https://picsum.photos/seed/binam-character-art/600/375.jpg" alt="Character design project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-slate-100 mb-2 tracking-tight">Character Design Archive</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">A curated collection of digital character concepts exploring visual storytelling through symmetry, color theory, and expressive design.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Creative Design</span>
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Visual Storytelling</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up project-card glass-strong rounded-2xl overflow-hidden glow-accent group cursor-pointer" style="transition-delay: 0.1s">
+          <div class="relative aspect-[16/10] overflow-hidden bg-obsidian-200">
+            <img src="https://picsum.photos/seed/binam-mechanics-research/600/375.jpg" alt="Mechanics research project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-slate-100 mb-2 tracking-tight">Game Mechanics Decoded</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">Deep-dive research into the underlying systems of sandbox games — analyzing how mechanics create emergent player experiences.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Technical Research</span>
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Game Design</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up project-card glass-strong rounded-2xl overflow-hidden glow-accent group cursor-pointer" style="transition-delay: 0.2s">
+          <div class="relative aspect-[16/10] overflow-hidden bg-obsidian-200">
+            <img src="https://picsum.photos/seed/binam-simulation-build/600/375.jpg" alt="Simulation build project" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-semibold text-slate-100 mb-2 tracking-tight">Interactive Simulation Build</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-4">A hands-on project blending logic-based problem solving with creative world-building — part engineering, part art installation.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Simulation</span>
+              <span class="tag text-[11px] text-accent-light font-medium px-3 py-1 rounded-full">Logic & Build</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOLKIT ===== -->
+  <section id="toolkit" class="relative py-24 sm:py-32 px-6">
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="fade-up mb-16 text-center">
+        <span class="section-label text-xs uppercase tracking-[0.15em] text-accent-light font-semibold inline-flex items-center">Expertise</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight mt-4">
+          The Toolkit<span class="text-accent-light">.</span>
+        </h2>
+        <p class="text-slate-500 mt-4 max-w-md mx-auto text-sm sm:text-base font-light">The skills and sensibilities I bring to every project.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="fade-up skill-card glass-strong rounded-2xl p-7 glow-accent">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <iconify-icon icon="lucide:palette" width="22" class="text-accent-light"></iconify-icon>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-100 mb-1 tracking-tight">Creative</h3>
+          <div class="w-8 h-px bg-accent/30 mb-5"></div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Digital Character Design</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Visual Storytelling & Narrative</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Technical Image Editing</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fade-up skill-card glass-strong rounded-2xl p-7 glow-accent" style="transition-delay: 0.1s">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <iconify-icon icon="lucide:cpu" width="22" class="text-accent-light"></iconify-icon>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-100 mb-1 tracking-tight">Technical</h3>
+          <div class="w-8 h-px bg-accent/30 mb-5"></div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Mechanics Analysis & Systems Thinking</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Logic-based Problem Solving</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Hands-on Building & Prototyping</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fade-up skill-card glass-strong rounded-2xl p-7 glow-accent" style="transition-delay: 0.2s">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <iconify-icon icon="lucide:fingerprint" width="22" class="text-accent-light"></iconify-icon>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-100 mb-1 tracking-tight">Personal</h3>
+          <div class="w-8 h-px bg-accent/30 mb-5"></div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Symmetry in Design & Composition</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Aesthetic Consistency & Polish</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <iconify-icon icon="lucide:sparkles" width="14" class="text-accent-light/60 mt-1 shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400 leading-relaxed">Self-directed Learning & Curiosity</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECT ===== -->
+  <section id="connect" class="relative py-24 sm:py-32 px-6">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <div class="fade-up text-center mb-12">
+        <span class="section-label text-xs uppercase tracking-[0.15em] text-accent-light font-semibold inline-flex items-center">Contact</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-100 tracking-tight mt-4">
+          Get in Touch<span class="text-accent-light">.</span>
+        </h2>
+        <p class="text-slate-500 mt-4 max-w-md mx-auto text-sm sm:text-base font-light">
+          Have an idea, a project, or just want to say hi? I'm always open to interesting conversations.
+        </p>
+      </div>
+
+      <div class="fade-up glass-strong rounded-3xl p-8 sm:p-12 glow-accent-strong text-center">
+        <!-- Email -->
+        <div class="mb-10">
+          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-slate-500 font-medium mb-3">
+            <iconify-icon icon="lucide:mail" width="14"></iconify-icon>
+            Email
+          </div>
+          <a href="mailto:binam@example.com" class="block text-lg sm:text-xl text-slate-200 hover:text-accent-light transition-colors font-medium">
+            binam@example.com
+          </a>
+        </div>
+
+        <div class="w-16 h-px bg-white/10 mx-auto mb-10"></div>
+
+        <!-- Social Links -->
+        <div class="mb-2">
+          <div class="text-xs uppercase tracking-[0.15em] text-slate-500 font-medium mb-6">Find me elsewhere</div>
+          <div class="flex items-center justify-center gap-5">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/binam_exe/" target="_blank" rel="noopener noreferrer" class="social-icon w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400" aria-label="Instagram">
+              <iconify-icon icon="lucide:instagram" width="20"></iconify-icon>
+            </a>
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/binam.shrestha.775" target="_blank" rel="noopener noreferrer" class="social-icon w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400" aria-label="Facebook">
+              <iconify-icon icon="lucide:facebook" width="20"></iconify-icon>
+            </a>
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@LightningDiablo" target="_blank" rel="noopener noreferrer" class="social-icon w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400" aria-label="YouTube">
+              <iconify-icon icon="lucide:youtube" width="20"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="relative border-t border-white/5 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-accent to-accent-light flex items-center justify-center">
+          <span class="text-white font-bold text-[10px]">BS</span>
+        </div>
+        <span class="text-xs text-slate-600">© 2025 Binam Shrestha. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-1 text-xs text-slate-600">
+        <span>Built with</span>
+        <iconify-icon icon="lucide:heart" width="12" class="text-accent/50"></iconify-icon>
+        <span>and a lot of curiosity.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      menuIcon.setAttribute('icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        menuIcon.setAttribute('icon', 'lucide:menu');
+        document.body.style.overflow = '';
+      });
+    });
+
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.paddingTop = '8px';
+        navbar.style.paddingBottom = '8px';
+      } else {
+        navbar.style.paddingTop = '0';
+        navbar.style.paddingBottom = '0';
+      }
+    }, { passive: true });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('text-slate-200');
+            link.classList.add('text-slate-400');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.remove('text-slate-400');
+              link.classList.add('text-slate-200');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
